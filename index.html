@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c9cff'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <title>Goduuu AI — आपका AI ऑफिस</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #151d33;
+      --panel-2: #1c2844;
+      --text: #f4f7ff;
+      --muted: #aab6d3;
+      --accent: #7c9cff;
+      --green: #4adea2;
+      --yellow: #fbbf24;
+      --line: #2b3858;
+      --danger: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(145deg, #0b1020, #121d38);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      padding: 18px;
+      position: sticky;
+      top: 0;
+      background: rgba(13, 20, 40, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #7296ff, #9d6bff);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      box-shadow: 0 10px 30px rgba(124, 156, 255, 0.2);
+    }
+    h1 { font-size: 22px; margin: 0; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    main { max-width: 900px; margin: auto; padding: 16px; }
+    .hero {
+      padding: 20px;
+      border: 1px solid #34466d;
+      border-radius: 22px;
+      background: linear-gradient(130deg, #1b2a4b, #25204b);
+      margin-bottom: 16px;
+    }
+    .hero h2 { margin: 0 0 8px; font-size: 21px; }
+    .hero p { color: #d1dcf5; margin: 0; line-height: 1.55; }
+    .pill {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 6px 10px;
+      border-radius: 99px;
+      background: #243a5b;
+      color: #b9d0ff;
+      font-size: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 15px;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #52699a; }
+    .card h3 { margin: 0 0 6px; font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .icon { font-size: 24px; margin-bottom: 8px; }
+    .section { margin: 22px 0 10px; font-size: 17px; }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    textarea, input {
+      width: 100%;
+      background: #0d1529;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    textarea:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.1); }
+    .row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 650;
+      background: var(--accent);
+      color: #071127;
+      cursor: pointer;
+    }
+    button.secondary { background: #293957; color: var(--text); border: 1px solid #405174; }
+    button.danger { background: transparent; color: var(--danger); border: 1px solid #70384a; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .status { color: var(--muted); font-size: 12px; margin-top: 9px; }
+    .task {
+      padding: 12px;
+      border-radius: 12px;
+      background: #101a30;
+      margin-top: 9px;
+      border: 1px solid var(--line);
+      line-height: 1.45;
+    }
+    .task strong { display: block; font-size: 14px; }
+    .task small { color: var(--muted); }
+    .tag { float: right; font-size: 11px; color: var(--green); }
+    .answer p { white-space: pre-line; color: #dbe5ff; line-height: 1.55; }
+    footer { color: var(--muted); font-size: 11px; text-align: center; padding: 24px 10px; }
+    .hidden { display: none; }
+    @media (min-width: 650px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🤖</div>
+      <div><h1>Goduuu AI</h1><p>आपका हिंदी AI ऑफिस</p></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>नमस्ते! आपका AI ऑफिस तैयार है।</h2>
+      <p>आप CEO हैं। नीचे अपना काम लिखें या बोलें। Goduuu AI आपके काम को सही विभाग तक पहुँचाएगा और उपयोगी रिपोर्ट तैयार करेगा।</p>
+      <span class="pill">डेमो • स्थानीय रूप से काम करता है</span>
+    </section>
+
+    <h2 class="section">🏢 आपके AI विभाग</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">👨‍💼</div><h3>AI CEO</h3><p>काम की प्राथमिकता तय करने और टीम की रिपोर्ट देखने वाला मुख्य सहायक।</p></div>
+      <div class="card"><div class="icon">🧑‍💻</div><h3>AI Assistant</h3><p>आपके आदेश समझकर कामों की सूची और अगले कदम तैयार करेगा।</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Finance Manager</h3><p>खर्च, बजट और आय की रिपोर्ट बनाने में मदद।</p></div>
+      <div class="card"><div class="icon">🔎</div><h3>Research Manager</h3><p>रिसर्च विषय, स्रोत योजना और जानकारी संरचना तैयार करेगा।</p></div>
+      <div class="card"><div class="icon">📣</div><h3>Marketing Manager</h3><p>मार्केटिंग आइडिया, कैंपेन और प्रचार योजना।</p></div>
+      <div class="card"><div class="icon">🎬</div><h3>YouTube Manager</h3><p>वीडियो आइडिया, स्क्रिप्ट, टाइटल और टैग।</p></div>
+    </div>
+
+    <h2 class="section">🎙️ CEO से बात करें</h2>
+    <section class="box">
+      <label for="command">अपना आदेश हिंदी में लिखें या माइक्रोफोन दबाकर बोलें</label>
+      <textarea id="command" placeholder="उदाहरण: मेरे YouTube चैनल के लिए 10 वीडियो आइडिया और स्क्रिप्ट टेम्पलेट बनाओ।"></textarea>
+      <div class="row">
+        <button id="send">काम सौंपें</button>
+        <button class="secondary" id="mic">🎤 बोलें</button>
+        <button class="secondary" id="speak" disabled>🔊 जवाब सुनें</button>
+      </div>
+      <div class="status" id="voiceStatus">वॉइस सुविधा आपके ब्राउज़र पर निर्भर करती है।</div>
+      <div id="answer" class="task answer hidden"></div>
+    </section>
+
+    <h2 class="section">📋 टास्क और रिपोर्ट</h2>
+    <section class="box">
+      <div id="tasks"><p class="status" id="emptyState">अभी कोई टास्क नहीं है। अपना पहला आदेश दें।</p></div>
+      <div class="row hidden" id="clearRow"><button class="danger" id="clearTasks">सभी टास्क हटाएँ</button></div>
+    </section>
+
+    <footer>Goduuu AI • स्थानीय डेमो • बाद में सुरक्षित AI API और बाहरी ऐप इंटीग्रेशन जोड़ी जा सकती है।</footer>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = "goduuu-ai-tasks";
+    let lastReply = "";
+
+    const teams = [
+      { name: "YouTube Manager", keys: ["youtube", "यूट्यूब", "वीडियो", "स्क्रिप्ट", "टाइटल", "टैग", "channel", "चैनल"] },
+      { name: "Finance Manager", keys: ["पैसा", "खर्च", "कमाई", "बजट", "बिल", "आय", "नफा", "लाभ"] },
+      { name: "Research Manager", keys: ["रिसर्च", "खोज", "जानकारी", "अध्ययन", "तुलना", "डेटा"] },
+      { name: "Marketing Manager", keys: ["मार्केटिंग", "प्रचार", "ग्राहक", "बिक्री", "कैम्पेन", "कैंपेन", "ब्रांड"] }
+    ];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function loadTasks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveTasks(tasks) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function getDepartment(command) {
+      const text = command.toLowerCase();
+      return teams.find(team => team.keys.some(key => text.includes(key)))?.name || "AI Assistant";
+    }
+
+    function makeReply(command, department) {
+      const common = `आपका आदेश प्राप्त हुआ: "${command}"\n\nजिम्मेदार विभाग: ${department}\nस्थिति: योजना तैयार हो गई\n\nअगले कदम:\n1. उद्देश्य और जरूरी शर्तें तय करना\n2. काम की प्राथमिकता और समयसीमा बनाना\n3. रिजल्ट या ड्राफ्ट तैयार करना\n4. आपकी अंतिम स्वीकृति के लिए रिपोर्ट देना`;
+
+      if (department === "YouTube Manager") {
+        return common + "\n\nYouTube योजना:\n• विषय और दर्शक तय करें\n• आकर्षक टाइटल के विकल्प बनाएं\n• हुक, मुख्य भाग और कॉल-टू-ऐक्शन वाली स्क्रिप्ट लिखें\n• खोज योग्य टैग और थंबनेल आइडिया जोड़ें";
+      }
+      if (department === "Finance Manager") {
+        return common + "\n\nFinance योजना:\n• आय और खर्च को अलग करें\n• मासिक बजट सीमा तय करें\n• बचत और जोखिम देखें\n• सरल सारांश और अगली कार्रवाई दें";
+      }
+      if (department === "Research Manager") {
+        return common + "\n\nResearch योजना:\n• मुख्य सवाल और परिभाषाएं तय करें\n• विश्वसनीय स्रोतों की सूची बनाएं\n• तथ्य, तुलना और निष्कर्ष अलग रखें\n• असत्यापित जानकारी स्पष्ट रूप से चिह्नित करें";
+      }
+      if (department === "Marketing Manager") {
+        return common + "\n\nMarketing योजना:\n• लक्षित ग्राहक और समस्या पहचानें\n• संदेश और ऑफर तय करें\n• चैनल, बजट और समयसीमा बनाएं\n• CTR, बिक्री या लीड से नतीजा मापें";
+      }
+      return common + "\n\nAssistant योजना:\n• काम को छोटे, स्पष्ट चरणों में बाँटें\n• ज़रूरी इनपुट और अंतिम परिणाम लिखें\n• प्राथमिकता के अनुसार काम पूरा करें";
+    }
+
+    function renderTasks() {
+      const tasks = loadTasks();
+      const box = $("tasks");
+      if (!tasks.length) {
+        box.innerHTML = '<p class="status">अभी कोई टास्क नहीं है। अपना पहला आदेश दें।</p>';
+        $("clearRow").classList.add("hidden");
+        return;
+      }
+      box.innerHTML = tasks.map(task => `
+        <div class="task">
+          <span class="tag">${escapeHtml(task.status)}</span>
+          <strong>${escapeHtml(task.department)}</strong>
+          <small>${escapeHtml(task.command)}</small>
+        </div>
+      `).join("");
+      $("clearRow").classList.remove("hidden");
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        $("voiceStatus").textContent = "इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।";
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "hi-IN";
+      utterance.rate = 0.95;
+      speechSynthesis.speak(utterance);
+    }
+
+    $("send").addEventListener("click", () => {
+      const command = $("command").value.trim();
+      if (!command) {
+        $("voiceStatus").textContent = "पहले अपना आदेश लिखें या बोलें।";
+        $("command").focus();
+        return;
+      }
+
+      const department = getDepartment(command);
+      lastReply = makeReply(command, department);
+      $("answer").classList.remove("hidden");
+      $("answer").innerHTML = `<strong>🤖 Goduuu AI की रिपोर्ट</strong><p>${escapeHtml(lastReply)}</p>`;
+
+      const tasks = loadTasks();
+      tasks.unshift({ command, department, status: "योजना तैयार", createdAt: Date.now() });
+      saveTasks(tasks.slice(0, 20));
+      renderTasks();
+      $("command").value = "";
+      $("speak").disabled = false;
+      $("voiceStatus").textContent = "रिपोर्ट तैयार है।";
+    });
+
+    $("command").addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") $("send").click();
+    });
+
+    $("speak").addEventListener("click", () => speak(lastReply));
+
+    $("mic").addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        $("voiceStatus").textContent = "इस ब्राउज़र में speech recognition उपलब्ध नहीं है। Chrome में आज़माएँ।";
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = "hi-IN";
+      recognition.interimResults = false;
+      $("voiceStatus").textContent = "सुन रहा हूँ… अब हिंदी में बोलें।";
+      recognition.onresult = event => {
+        $("command").value = event.results[0][0].transcript;
+        $("voiceStatus").textContent = "आपकी बात लिख दी गई है। अब “काम सौंपें” दबाएँ।";
+      };
+      recognition.onerror = () => {
+        $("voiceStatus").textContent = "आवाज़ समझ नहीं आई। दोबारा कोशिश करें या लिखें।";
+      };
+      recognition.start();
+    });
+
+    $("clearTasks").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTasks();
+      $("answer").classList.add("hidden");
+      $("answer").innerHTML = "";
+      lastReply = "";
+      $("speak").disabled = true;
+      $("voiceStatus").textContent = "सभी टास्क हट गए।";
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
