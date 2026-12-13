@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10172a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c9cff'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="आपका हिंदी AI ऑफिस — कामों की योजना और रिपोर्ट एक ही जगह।">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>Goduuu AI — आपका AI ऑफिस</title>
   <style>
     :root {
@@ -37,6 +43,7 @@
       z-index: 2;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-copy { flex: 1; }
     .logo {
       width: 46px;
       height: 46px;
@@ -116,6 +123,7 @@
       cursor: pointer;
     }
     button.secondary { background: #293957; color: var(--text); border: 1px solid #405174; }
+    button.install { background: #4adea2; color: #071127; white-space: nowrap; }
     button.danger { background: transparent; color: var(--danger); border: 1px solid #70384a; }
     button:disabled { opacity: .5; cursor: not-allowed; }
     .status { color: var(--muted); font-size: 12px; margin-top: 9px; }
@@ -143,7 +151,8 @@
   <header>
     <div class="brand">
       <div class="logo">🤖</div>
-      <div><h1>Goduuu AI</h1><p>आपका हिंदी AI ऑफिस</p></div>
+      <div class="brand-copy"><h1>Goduuu AI</h1><p>आपका हिंदी AI ऑफिस</p></div>
+      <button id="installApp" class="install" type="button">ऐप इंस्टॉल करें</button>
     </div>
   </header>
 
@@ -174,6 +183,7 @@
         <button class="secondary" id="speak" disabled>🔊 जवाब सुनें</button>
       </div>
       <div class="status" id="voiceStatus">वॉइस सुविधा आपके ब्राउज़र पर निर्भर करती है।</div>
+      <div class="status" id="installStatus" role="status" aria-live="polite"></div>
       <div id="answer" class="task answer hidden"></div>
     </section>
 
@@ -190,6 +200,7 @@
     const $ = id => document.getElementById(id);
     const STORAGE_KEY = "goduuu-ai-tasks";
     let lastReply = "";
+    let deferredInstallPrompt = null;
 
     const teams = [
       { name: "YouTube Manager", keys: ["youtube", "यूट्यूब", "वीडियो", "स्क्रिप्ट", "टाइटल", "टैग", "channel", "चैनल"] },
@@ -266,6 +277,31 @@
       speechSynthesis.speak(utterance);
     }
 
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      $("installApp").classList.remove("hidden");
+    });
+
+    $("installApp").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        $("installStatus").textContent = "Chrome मेन्यू ⋮ खोलें और “ऐप इंस्टॉल करें” या “होम स्क्रीन पर जोड़ें” चुनें।";
+        return;
+      }
+
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      $("installStatus").textContent = outcome === "accepted"
+        ? "ऐप इंस्टॉल हो रहा है।"
+        : "इंस्टॉल रद्द हुआ। जब चाहें दोबारा कोशिश करें।";
+      deferredInstallPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      $("installStatus").textContent = "Goduuu AI आपके फोन में इंस्टॉल हो गया है।";
+      $("installApp").classList.add("hidden");
+    });
+
     $("send").addEventListener("click", () => {
       const command = $("command").value.trim();
       if (!command) {
@@ -325,6 +361,14 @@
     });
 
     renderTasks();
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.error("Service worker registration failed:", error);
+        });
+      });
+    }
   </script>
 </body>
 </html>

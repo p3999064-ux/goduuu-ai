@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Goduuu AI — आपका AI ऑफिस",
+  "short_name": "Goduuu AI",
+  "description": "आपका हिंदी AI ऑफिस — कामों की योजना और रिपोर्ट एक ही जगह।",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#10172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
